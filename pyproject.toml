@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-network-tools"
+version = "0.1.0"
+description = "Read-only MCP server for VPC flow-log analysis, security-group explanation, and subnet math"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Swathi Kiran Neduri" }]
+keywords = ["mcp", "model-context-protocol", "aws", "vpc", "flow-logs", "networking"]
+dependencies = [
+    # Official MCP Python SDK. 2.x renamed FastMCP -> MCPServer;
+    # server.py supports both, so either major version works.
+    "mcp>=1.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+mcp-network-tools = "mcp_network_tools.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_network_tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
